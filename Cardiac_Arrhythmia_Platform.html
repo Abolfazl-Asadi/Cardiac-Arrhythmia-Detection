@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تشخیص آریتمی قلبی</title>
+<style>
+:root{--bg:#081321;--panel:#101f31;--panel2:#14283d;--line:#243a50;--text:#edf5fb;--muted:#91a7ba;--cyan:#51d5d0;--blue:#6c9cff;--red:#ff6b7b;--green:#55d6a5}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% 0%,#15334a 0,transparent 42%),var(--bg);color:var(--text);font-family:Tahoma,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{width:min(1120px,92%);margin:38px auto 50px}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:52px;height:52px;border-radius:17px;background:linear-gradient(135deg,#1d777c,#254d82);display:grid;place-items:center;box-shadow:0 10px 30px #0005}
+.logo svg{width:29px}
+h1{font-size:clamp(22px,3vw,31px);margin:0 0 7px}
+.sub{color:var(--muted);font-size:13px;line-height:1.8}
+.pill{border:1px solid #2c5365;color:#8ee8df;background:#10313b;padding:9px 13px;border-radius:99px;font-size:12px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1.12fr .88fr;gap:20px}
+.card{background:linear-gradient(145deg,#122338,#0e1c2c);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 18px 45px #0002}
+.card h2{font-size:17px;margin:0 0 5px}
+.card-intro{font-size:12px;color:var(--muted);margin:0 0 23px;line-height:1.8}
+.control{padding:17px 0;border-bottom:1px solid #203448}
+.control:last-child{border:0;padding-bottom:2px}
+.control-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.control-name{font-size:14px;font-weight:700}
+.control-en{display:block;color:var(--muted);font-size:10px;direction:ltr;text-align:right;margin-top:5px}
+.value{direction:ltr;color:var(--cyan);font-size:14px;font-weight:700;background:#0a1a2a;border:1px solid #264457;border-radius:9px;padding:7px 10px;min-width:76px;text-align:center}
+input[type=range]{appearance:none;width:100%;height:6px;border-radius:10px;background:linear-gradient(90deg,var(--cyan),#37516b);outline:none;direction:ltr;cursor:ew-resize}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:19px;height:19px;border-radius:50%;background:#eaffff;border:4px solid #39bdb9;box-shadow:0 0 0 5px #39bdb922}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#eaffff;border:4px solid #39bdb9;box-shadow:0 0 0 5px #39bdb922}
+.range-labels{display:flex;justify-content:space-between;color:#71899e;font-size:10px;margin-top:10px;direction:ltr}
+.result-card{display:flex;flex-direction:column;min-height:100%}
+.result-top{display:flex;align-items:center;justify-content:space-between}
+.live{font-size:11px;color:var(--green);display:flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.heart{height:170px;display:grid;place-items:center;position:relative;margin:7px 0 12px;overflow:hidden}
+.heart:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#1e5361aa,transparent 68%)}
+.heart svg{width:min(100%,400px);height:145px;position:relative}
+.trace{fill:none;stroke:var(--cyan);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:800;animation:draw 3s linear infinite;filter:drop-shadow(0 0 5px #51d5d088)}
+@keyframes draw{to{stroke-dashoffset:-800}}
+.status{border:1px solid #31516a;background:#0b1a2a;border-radius:17px;padding:18px;margin-top:4px}
+.status-label{font-size:11px;color:var(--muted);margin-bottom:9px}
+.status-main{font-size:22px;font-weight:800;margin-bottom:8px}
+.status-desc{font-size:12px;color:#a6bacb;line-height:1.9}
+.meter{height:8px;background:#203449;border-radius:10px;overflow:hidden;margin-top:17px}
+.meter-fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),#f2c66d,var(--red));border-radius:10px;transition:width .35s}
+.meter-caption{display:flex;justify-content:space-between;color:#7890a5;font-size:10px;margin-top:7px}
+.breakdown{margin-top:22px}
+.breakdown h3{font-size:13px;margin:0 0 12px}
+.factor{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #203448;font-size:11px;color:#a9bdcd}
+.factor b{color:#eaf4fb;font-weight:600;direction:ltr}
+.actions{display:flex;gap:10px;margin-top:auto;padding-top:22px}
+button{border:0;border-radius:11px;padding:12px 16px;font:inherit;font-size:12px;cursor:pointer;transition:.2s}
+.primary{background:linear-gradient(135deg,#39bdb9,#347bc0);color:#061925;font-weight:800;flex:1}
+.secondary{background:#1b3045;color:#c5d6e4;border:1px solid #30475d}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.notice{margin-top:20px;border:1px solid #554b32;background:#2b261b;color:#e8d6a9;padding:14px 17px;border-radius:14px;font-size:11px;line-height:2}
+footer{text-align:center;color:#647d92;font-size:10px;margin-top:22px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.wrap{margin-top:22px}.pill{display:none}.card{padding:19px}.result-card{min-height:580px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand">
+  <div class="logo"><svg viewBox="0 0 32 32" fill="none"><path d="M2 17h7l3-9 5 17 4-11 2 3h7" stroke="#dfffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div><h1>تشخیص آریتمی قلبی</h1></div>
+ </div>
+ <div class="pill">● محیط آزمایشی · نسخه نمایشی</div>
+</header>
+
+<main class="grid">
+<section class="card">
+ <h2>تنظیم شاخص‌ها</h2>
+ <p class="card-intro">هر شاخص را با کشیدن به چپ یا راست تنظیم کنید.</p>
+ <div id="controls"></div>
+</section>
+<section class="card result-card">
+ <div class="result-top"><h2>نتیجه تحلیل</h2><div class="live"><span class="dot"></span> تحلیل زنده</div></div>
+ <div class="heart">
+  <svg viewBox="0 0 420 150" preserveAspectRatio="none" aria-label="نوار قلب"><path class="trace" d="M0 78 L65 78 L83 78 L96 70 L107 88 L120 78 L151 78 L164 78 L178 78 L190 20 L204 129 L219 57 L232 78 L275 78 L288 78 L300 68 L311 88 L324 78 L420 78"/></svg>
+ </div>
+ <div class="status">
+  <div class="status-main" id="status">در انتظار تحلیل</div>
+  <div class="status-desc" id="description">با جابه‌جایی اسلایدرها، برآورد آزمایشی به‌روزرسانی می‌شود.</div>
+  <div class="meter"><div class="meter-fill" id="meter"></div></div>
+  <div class="meter-caption"><span>شاخص پایین‌تر</span><span>شاخص بالاتر</span></div>
+ </div>
+ <div class="breakdown">
+  <h3>خلاصه شاخص‌های انتخاب‌شده</h3>
+  <div id="summary"></div>
+ </div>
+ <div class="actions">
+  <button class="primary" id="analyze">به‌روزرسانی تحلیل</button>
+  <button class="secondary" id="reset">بازنشانی</button>
+ </div>
+</section>
+</main>
+<div class="notice"><b>توجه پزشکی:</b> این ابزار یک نمونه نمایشی و آموزشی است. در صورت درد قفسه سینه، تنگی نفس، غش یا تپش قلب شدید/پایدار، فوراً کمک پزشکی دریافت کنید.</div>
+<footer>Cardio Insight · رابط کاربری آزمایشی · بدون ذخیره‌سازی اطلاعات</footer>
+</div>
+<script>
+const features=[
+ {id:'t',fa:'وارونگی موج T',en:'T-wave inversion',min:0,max:1,step:.001,value:.30,unit:'',fmt:v=>v.toFixed(3),low:.265,high:.442},
+ {id:'qt',fa:'فاصله QT',en:'QT interval',min:350,max:500,step:1,value:420,unit:'ms',fmt:v=>Math.round(v)+' ms',low:410.887,high:451.035},
+ {id:'lf',fa:'نسبت LF / HF',en:'LF/HF ratio',min:.5,max:3.5,step:.001,value:1.8,unit:'',fmt:v=>v.toFixed(2),low:1.837,high:2.405},
+ {id:'p',fa:'دامنه موج P',en:'P-wave amplitude',min:0,max:.3,step:.001,value:.15,unit:'',fmt:v=>v.toFixed(3),low:.118,high:.208},
+ {id:'rr',fa:'تغییرپذیری فاصله RR',en:'RR variability',min:20,max:100,step:.1,value:60,unit:'ms',fmt:v=>v.toFixed(1)+' ms',low:50.947,high:83.330}
+];
+const controls=document.getElementById('controls');
+features.forEach(f=>{
+ const el=document.createElement('div');el.className='control';
+ el.innerHTML=`<div class="control-head"><div><div class="control-name">${f.fa}<span class="control-en">${f.en}</span></div></div><div class="value" id="val-${f.id}"></div></div><input aria-label="${f.fa}" id="${f.id}" type="range" min="${f.min}" max="${f.max}" step="${f.step}" value="${f.value}"><div class="range-labels"><span>${f.min}</span><span>${f.max} ${f.unit}</span></div>`;
+ controls.appendChild(el);
+});
+function get(){return Object.fromEntries(features.map(f=>[f.id,Number(document.getElementById(f.id).value)]))}
+function estimate(v){
+ // Heuristic five-feature approximation using threshold regions visible in the supplied decision tree.
+ let votes=0;
+ votes += v.t>.442 ? -1 : (v.t<.265 ? 1 : 0);
+ votes += v.qt>451.035 ? 1 : (v.qt<410.887 ? -0.5 : 0);
+ votes += v.lf>2.405 ? 1 : (v.lf<1.837 ? -0.5 : 0);
+ votes += v.p<.118 ? .5 : (v.p>.208 ? -.5 : 0);
+ votes += v.rr>83.330 ? .5 : (v.rr<50.947 ? -.5 : 0);
+ const score=Math.max(0,Math.min(100,50+votes*13));
+ return {score,high:score>=58};
+}
+function render(){
+ const v=get();features.forEach(f=>document.getElementById('val-'+f.id).textContent=f.fmt(v[f.id]));
+ const r=estimate(v);
+ document.getElementById('meter').style.width=r.score+'%';
+ document.getElementById('status').textContent=r.high?'نیازمند بررسی بیشتر':'الگوی کم‌خطر در این برآورد';
+ document.getElementById('status').style.color=r.high?'#ff8995':'#63dcb0';
+ document.getElementById('description').textContent=r.high?'ترکیب فعلی بعضی از آستانه‌های انتخاب‌شده را در جهت افزایش امتیاز فعال کرده است. این نتیجه تشخیص آریتمی نیست.':'ترکیب فعلی در این تقریب ساده امتیاز پایین‌تری گرفته است؛ این موضوع آریتمی را رد نمی‌کند.';
+ document.getElementById('summary').innerHTML=features.map(f=>`<div class="factor"><span>${f.fa}</span><b>${f.fmt(v[f.id])}</b></div>`).join('');
+}
+features.forEach(f=>document.getElementById(f.id).addEventListener('input',render));
+document.getElementById('analyze').addEventListener('click',render);
+document.getElementById('reset').addEventListener('click',()=>{features.forEach(f=>document.getElementById(f.id).value=f.value);render()});
+render();
+</script>
+</body>
+</html>

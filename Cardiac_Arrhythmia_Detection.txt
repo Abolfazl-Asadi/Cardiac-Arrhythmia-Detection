@@ -1,0 +1,140 @@
+t_wave_inversion <= 0.442 [ Mode: 1 ] 
+	qt_interval <= 424.147 [ Mode: 0 ] 
+		lf_hf_ratio <= 2.188 [ Mode: 0 ] 
+			p_wave_amplitude <= 0.128 [ Mode: 1 ] => 1 
+			p_wave_amplitude > 0.128 [ Mode: 0 ] 
+				p_wave_amplitude <= 0.207 [ Mode: 0 ] => 0 
+				p_wave_amplitude > 0.207 [ Mode: 1 ] 
+					t_wave_inversion <= 0.265 [ Mode: 1 ] => 1 
+					t_wave_inversion > 0.265 [ Mode: 0 ] 
+						hemoglobin <= 0.297 [ Mode: 0 ] 
+							creatinine <= 0.031 [ Mode: 1 ] => 1 
+							creatinine > 0.031 [ Mode: 0 ] => 0 
+						hemoglobin > 0.297 [ Mode: 1 ] => 1 
+		lf_hf_ratio > 2.188 [ Mode: 1 ] => 1 
+	qt_interval > 424.147 [ Mode: 1 ] 
+		p_wave_amplitude <= 0.188 [ Mode: 1 ] 
+			lf_hf_ratio <= 1.571 [ Mode: 1 ] => 1 
+			lf_hf_ratio > 1.571 [ Mode: 1 ] 
+				t_wave_inversion <= 0.319 [ Mode: 1 ] => 1 
+				t_wave_inversion > 0.319 [ Mode: 1 ] 
+					rr_variability <= 53.746 [ Mode: 0 ] => 0 
+					rr_variability > 53.746 [ Mode: 1 ] => 1 
+		p_wave_amplitude > 0.188 [ Mode: 1 ] => 1 
+t_wave_inversion > 0.442 [ Mode: 0 ] 
+	qt_interval <= 410.887 [ Mode: 0 ] 
+		lf_hf_ratio <= 2.112 [ Mode: 0 ] 
+			p_wave_amplitude <= 0.118 [ Mode: 0 ] 
+				t_wave_inversion <= 0.600 [ Mode: 0 ] 
+					t_wave_inversion <= 0.480 [ Mode: 1 ] => 1 
+					t_wave_inversion > 0.480 [ Mode: 0 ] 
+						lf_hf_ratio <= 1.520 [ Mode: 0 ] 
+							cholesterol <= 0.049 [ Mode: 1 ] => 1 
+							cholesterol > 0.049 [ Mode: 0 ] 
+								rr_variability <= 50.947 [ Mode: 1 ] => 1 
+								rr_variability > 50.947 [ Mode: 0 ] => 0 
+						lf_hf_ratio > 1.520 [ Mode: 1 ] 
+							rr_variability <= 83.330 [ Mode: 1 ] => 1 
+							rr_variability > 83.330 [ Mode: 0 ] 
+								hemoglobin <= 0.574 [ Mode: 0 ] => 0 
+								hemoglobin > 0.574 [ Mode: 1 ] => 1 
+				t_wave_inversion > 0.600 [ Mode: 0 ] => 0 
+			p_wave_amplitude > 0.118 [ Mode: 0 ] 
+				lf_hf_ratio <= 1.837 [ Mode: 0 ] => 0 
+				lf_hf_ratio > 1.837 [ Mode: 0 ] 
+					p_wave_amplitude <= 0.134 [ Mode: 0 ] 
+						alt_enzyme <= 0.513 [ Mode: 0 ] 
+							cholesterol <= 1.035 [ Mode: 0 ] 
+								blood_pressure_sys <= 0.133 [ Mode: 1 ] => 1 
+								blood_pressure_sys > 0.133 [ Mode: 0 ] => 0 
+							cholesterol > 1.035 [ Mode: 1 ] => 1 
+						alt_enzyme > 0.513 [ Mode: 1 ] => 1 
+					p_wave_amplitude > 0.134 [ Mode: 0 ] => 0 
+		lf_hf_ratio > 2.112 [ Mode: 1 ] 
+			lf_hf_ratio <= 2.405 [ Mode: 0 ] 
+				blood_pressure_dia <= 0.395 [ Mode: 0 ] 
+					p_wave_amplitude <= 0.203 [ Mode: 0 ] => 0 
+					p_wave_amplitude > 0.203 [ Mode: 1 ] => 1 
+				blood_pressure_dia > 0.395 [ Mode: 1 ] 
+					heart_rate <= 122.646 [ Mode: 1 ] => 1 
+					heart_rate > 122.646 [ Mode: 0 ] => 0 
+			lf_hf_ratio > 2.405 [ Mode: 1 ] => 1 
+	qt_interval > 410.887 [ Mode: 0 ] 
+		qt_interval <= 451.035 [ Mode: 0 ] 
+			p_wave_amplitude <= 0.167 [ Mode: 0 ] 
+				p_wave_amplitude <= 0.087 [ Mode: 1 ] => 1 
+				p_wave_amplitude > 0.087 [ Mode: 0 ] 
+					qt_interval <= 429.457 [ Mode: 0 ] 
+						t_wave_inversion <= 0.676 [ Mode: 0 ] 
+							lf_hf_ratio <= 2.177 [ Mode: 0 ] 
+								p_wave_amplitude <= 0.134 [ Mode: 0 ] => 0 
+								p_wave_amplitude > 0.134 [ Mode: 0 ] 
+									alt_enzyme <= 1.000 [ Mode: 0 ] => 0 
+									alt_enzyme > 1.000 [ Mode: 1 ] 
+										qt_interval <= 423.222 [ Mode: 1 ] => 1 
+										qt_interval > 423.222 [ Mode: 0 ] => 0 
+							lf_hf_ratio > 2.177 [ Mode: 1 ] 
+								lf_hf_ratio <= 2.453 [ Mode: 1 ] 
+									rr_variability <= 71.013 [ Mode: 1 ] => 1 
+									rr_variability > 71.013 [ Mode: 0 ] 
+										alt_enzyme <= 0.404 [ Mode: 0 ] 
+											cholesterol <= 0.765 [ Mode: 0 ] => 0 
+											cholesterol > 0.765 [ Mode: 1 ] => 1 
+										alt_enzyme > 0.404 [ Mode: 1 ] 
+											smoking_years <= 0.177 [ Mode: 0 ] 
+												blood_pressure_sys <= 0.363 [ Mode: 1 ] => 1 
+												blood_pressure_sys > 0.363 [ Mode: 0 ] => 0 
+											smoking_years > 0.177 [ Mode: 1 ] => 1 
+								lf_hf_ratio > 2.453 [ Mode: 1 ] => 1 
+						t_wave_inversion > 0.676 [ Mode: 1 ] 
+							qt_interval <= 418.266 [ Mode: 1 ] 
+								t_wave_inversion <= 0.723 [ Mode: 0 ] 
+									p_wave_amplitude <= 0.151 [ Mode: 0 ] => 0 
+									p_wave_amplitude > 0.151 [ Mode: 1 ] => 1 
+								t_wave_inversion > 0.723 [ Mode: 1 ] => 1 
+							qt_interval > 418.266 [ Mode: 1 ] => 1 
+					qt_interval > 429.457 [ Mode: 1 ] 
+						t_wave_inversion <= 0.786 [ Mode: 1 ] => 1 
+						t_wave_inversion > 0.786 [ Mode: 0 ] => 0 
+			p_wave_amplitude > 0.167 [ Mode: 0 ] 
+				lf_hf_ratio <= 1.837 [ Mode: 0 ] 
+					t_wave_inversion <= 0.535 [ Mode: 0 ] 
+						qt_interval <= 431.312 [ Mode: 0 ] => 0 
+						qt_interval > 431.312 [ Mode: 1 ] 
+							heart_rate <= 148.758 [ Mode: 1 ] => 1 
+							heart_rate > 148.758 [ Mode: 0 ] => 0 
+					t_wave_inversion > 0.535 [ Mode: 0 ] => 0 
+				lf_hf_ratio > 1.837 [ Mode: 0 ] 
+					lf_hf_ratio <= 2.171 [ Mode: 0 ] 
+						t_wave_inversion <= 0.544 [ Mode: 0 ] 
+							qt_interval <= 436.010 [ Mode: 0 ] => 0 
+							qt_interval > 436.010 [ Mode: 1 ] => 1 
+						t_wave_inversion > 0.544 [ Mode: 0 ] => 0 
+					lf_hf_ratio > 2.171 [ Mode: 1 ] 
+						lf_hf_ratio <= 2.515 [ Mode: 0 ] 
+							p_wave_amplitude <= 0.208 [ Mode: 1 ] 
+								creatinine <= 0.245 [ Mode: 0 ] 
+									alt_enzyme <= 0.874 [ Mode: 0 ] 
+										alt_enzyme <= 0.050 [ Mode: 1 ] => 1 
+										alt_enzyme > 0.050 [ Mode: 0 ] 
+											lf_hf_ratio <= 2.179 [ Mode: 1 ] => 1 
+											lf_hf_ratio > 2.179 [ Mode: 0 ] 
+												qt_interval <= 416.480 [ Mode: 1 ] => 1 
+												qt_interval > 416.480 [ Mode: 0 ] => 0 
+									alt_enzyme > 0.874 [ Mode: 1 ] => 1 
+								creatinine > 0.245 [ Mode: 1 ] 
+									st_elevation <= 0.098 [ Mode: 1 ] 
+										smoking_years <= 0.117 [ Mode: 1 ] => 1 
+										smoking_years > 0.117 [ Mode: 0 ] => 0 
+									st_elevation > 0.098 [ Mode: 1 ] => 1 
+							p_wave_amplitude > 0.208 [ Mode: 0 ] 
+								t_wave_inversion <= 0.517 [ Mode: 1 ] 
+									blood_pressure_dia <= 0.514 [ Mode: 1 ] => 1 
+									blood_pressure_dia > 0.514 [ Mode: 0 ] => 0 
+								t_wave_inversion > 0.517 [ Mode: 0 ] => 0 
+						lf_hf_ratio > 2.515 [ Mode: 1 ] 
+							creatinine <= 0.030 [ Mode: 0 ] => 0 
+							creatinine > 0.030 [ Mode: 1 ] => 1 
+		qt_interval > 451.035 [ Mode: 1 ] 
+			t_wave_inversion <= 0.767 [ Mode: 1 ] => 1 
+			t_wave_inversion > 0.767 [ Mode: 0 ] => 0 
